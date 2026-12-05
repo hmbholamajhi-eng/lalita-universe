@@ -1,0 +1,212 @@
+.stars {
+  background:
+    radial-gradient(80% 60% at 50% 40%, #1a2340 0%, var(--navy) 55%, #0b0f1a 100%);
+}
+.stars__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem 3rem;
+  align-items: end;
+  margin-bottom: 2.4rem;
+}
+.stars__head .kicker {
+  grid-column: 1 / -1;
+}
+.stars__title {
+  font-family: var(--f-serif);
+  font-weight: 200;
+  font-size: var(--step-4);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.stars__title em {
+  font-family: var(--f-hand);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--lavender);
+}
+.stars__intro {
+  max-width: 32ch;
+  color: rgba(244, 240, 232, 0.75);
+  font-size: 0.95rem;
+}
+.stars__intro strong {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  color: var(--rose);
+}
+.stars__map {
+  position: relative;
+  margin-inline: auto;
+  touch-action: pan-y;
+  border: 1px solid rgba(213, 212, 208, 0.12);
+}
+.stars__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stars__grid line,
+.stars__grid circle {
+  stroke: rgba(213, 212, 208, 0.06);
+  fill: none;
+  stroke-dasharray: 2 6;
+}
+.stars__dust {
+  fill: var(--cream);
+  opacity: 0.35;
+  animation: twinkle 4.5s ease-in-out infinite;
+}
+.stars__dust--near {
+  opacity: 0.55;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.08;
+  }
+}
+.stars__drift {
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: translate(6px, -8px);
+  }
+}
+.stars__lines line {
+  stroke: rgba(169, 162, 196, 0.45);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 6;
+  transition: stroke 0.6s;
+}
+.stars__lines line.is-lit {
+  stroke: var(--rose);
+  stroke-dasharray: none;
+  stroke-width: 1.6;
+}
+.star {
+  cursor: pointer;
+  outline: none;
+}
+.star__hit {
+  fill: transparent;
+}
+.star__glow {
+  animation: pulse 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+.star__shape {
+  fill: var(--cream);
+  transition: transform 0.4s var(--ease-out), fill 0.4s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.star__core {
+  fill: #fff;
+}
+.star:hover .star__shape,
+.star:focus-visible .star__shape,
+.star.is-active .star__shape {
+  transform: scale(1.35) rotate(45deg);
+  fill: var(--rose);
+}
+.star.is-found .star__shape {
+  fill: var(--rose);
+}
+.star:focus-visible .star__hit {
+  stroke: var(--lavender);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+.star__label {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  fill: rgba(244, 240, 232, 0.6);
+  text-transform: uppercase;
+}
+.stars__coords {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  fill: rgba(213, 212, 208, 0.4);
+}
+.stars__note {
+  position: absolute;
+  z-index: 2;
+  width: min(280px, 70vw);
+  margin: 22px 0 0 22px;
+  padding: 1rem 1.1rem 0.8rem;
+  background: rgba(244, 240, 232, 0.96);
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transform-origin: top left;
+}
+.stars__note::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 22px;
+  height: 22px;
+  border-top: 1px solid rgba(244, 240, 232, 0.7);
+  transform: rotate(45deg) translate(6px, 6px);
+  transform-origin: left top;
+}
+.stars__note.is-left {
+  translate: calc(-100% - 44px) 0;
+}
+.stars__note.is-up {
+  translate: 0 calc(-100% - 44px);
+}
+.stars__note.is-left.is-up {
+  translate: calc(-100% - 44px) calc(-100% - 44px);
+}
+.stars__note p {
+  font-family: var(--f-hand);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  margin: 0.4rem 0 0.6rem;
+}
+.stars__note-label {
+  font-size: 0.6rem;
+  color: var(--rose-deep);
+}
+.stars__note-close {
+  font-size: 0.58rem;
+  min-height: 32px;
+  color: var(--ink-soft);
+  border-bottom: 1px solid currentColor;
+}
+@media (max-width: 720px) {
+  .stars__head {
+    grid-template-columns: 1fr;
+  }
+  .star__label {
+    font-size: 16px;
+  }
+  .stars__coords {
+    font-size: 13px;
+  }
+  .stars__note {
+    left: 0.75rem !important;
+    right: 0.75rem;
+    top: auto !important;
+    bottom: 0.75rem;
+    width: auto;
+    margin: 0;
+    translate: none !important;
+    transform-origin: bottom center;
+  }
+  .stars__note::before {
+    display: none;
+  }
+}
